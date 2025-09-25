@@ -39,7 +39,7 @@ struct ContentView: View {
                     }
                 }
                 Section {
-                    Text("How much do you want to tip?")
+                    Text("How much do you want to tip?").foregroundStyle(tipPercentage == 0 ? .red : .black )
                     
                     Picker("Tip Percentage", selection: $tipPercentage) {
                         ForEach(tipPercentages, id: \.self) {
@@ -47,7 +47,13 @@ struct ContentView: View {
                         }
                     }
                     .pickerStyle(.segmented)
-                }
+                    
+//                    if tipPercentage == 0 {
+//                        TextField.foregroundStyle(.red)
+//                    } else {
+//                        //nothing happens
+//                    }
+               }
                 
                 Section {
                     Text(totalPerPerson, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
